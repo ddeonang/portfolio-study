@@ -170,7 +170,7 @@ export const works: Work[] = [
         vertical: true,
       },
     ],
-    isNew: true,
+    isNew: false,
     published: true,
   },
   {
