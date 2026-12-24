@@ -5,6 +5,7 @@ import { HeaderNav, HeaderNavFallback } from "./header-nav";
 import { Suspense } from "react";
 import { MobileMenu } from "./mobile-menu";
 import { SearchDialog } from "./search-dialog";
+import { getPublisheWorks } from "@/data/works";
 
 // 메뉴 다섯 개 — 분야 세 개 + 전체 작업 + 소개
 const navItems = [
@@ -18,14 +19,14 @@ const navItems = [
 
 export function SiteHeader() {
   return (
-    <header className="fixed inset-x-0 top-0 z-40 bg-black">
+    <header className="fixed inset-x-0 top-0 z-40 bg-background">
       <div
         className="flex h-17.5 items-center gap-3 px-4
-      sm:gap-6 lg:gap-10 lg:px-12"
+    sm:gap-6 lg:gap-10 lg:px-12"
       >
         <Link
           href="/"
-          className="shrink-0 text-2xl font-black uppercase italic tracking-tight text-violet-300"
+          className="font-galmuri shrink-0 text-2xl font-black uppercase italic tracking-tight text-fuchsia-300"
         >
           {profile.siteName}
         </Link>
@@ -38,7 +39,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="ml-auto flex items-center gap-3 sm:gap-5">
-          <SearchDialog />
+          <SearchDialog works={getPublisheWorks()} />
           <MobileMenu items={navItems} />
         </div>
       </div>
